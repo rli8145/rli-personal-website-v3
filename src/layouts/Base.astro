@@ -36,9 +36,9 @@ const socials = [
     <header class="col">
       {page === 'home' ? <h1 class="name">Ryan Li</h1> : <a class="name" href="/">Ryan Li</a>}
       <nav aria-label="Pages">
-        <a href="/" aria-current={page === 'home' ? 'page' : undefined}>home</a>
-        <a href="/tidbits/" aria-current={page === 'tidbits' ? 'page' : undefined}>tidbits</a>
-        <a href="/Resume.pdf" target="_blank" rel="noopener">resume</a>
+        <a href="/" aria-current={page === 'home' ? 'page' : undefined}>Home</a>
+        <a href="/tidbits/" aria-current={page === 'tidbits' ? 'page' : undefined}>Tidbits</a>
+        <a href="/Resume.pdf" target="_blank" rel="noopener">Resume</a>
       </nav>
     </header>
     <main class="col"><slot /></main>
