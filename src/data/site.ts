@@ -42,6 +42,6 @@ export const experience: Job[] = [
     url: 'https://www.canada.ca/en/environment-climate-change/services/water-overview/quantity/national-hydrological-service.html',
     logo: '/logos/canada.svg',
     years: '2026 – 2026',
-    blurb: 'Built a harness and tooling for 1k+ technicians in the National Hydrological Service',
+    blurb: 'Built tooling and an agent harness for 1k+ technicians in the National Hydrological Service',
   },
 ];
