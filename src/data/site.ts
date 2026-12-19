@@ -12,7 +12,7 @@ interface Job {
 // Most recent first, matching LinkedIn.
 export const experience: Job[] = [
   {
-    role: 'Software Engineer Intern',
+    role: 'AI Engineer Intern',
     company: 'Revvity, Inc.',
     url: 'https://www.revvity.com/',
     logo: '/logos/revvity.png',
@@ -20,7 +20,7 @@ export const experience: Job[] = [
     blurb: 'Incoming W27',
   },
   {
-    role: 'Research Assistant',
+    role: 'Researcher',
     company: 'University of Waterloo',
     url: 'https://cs.uwaterloo.ca/',
     logo: '/logos/cheriton.svg',
