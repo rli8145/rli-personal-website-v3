@@ -33,7 +33,7 @@ export const experience: Job[] = [
     url: 'https://watai.ca/',
     logo: '/logos/watai.png',
     years: '2026 – 2026',
-    blurb: 'Semantic object state tracking in cooking videos, VLMs.',
+    blurb: 'Object state tracking in cooking videos, VLM inference.',
     link: { text: 'chefOST', url: 'https://github.com/chefOST' },
   },
   {
