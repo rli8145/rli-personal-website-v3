@@ -42,7 +42,7 @@ a:hover { color: var(--link); text-decoration-color: currentColor; }
   pointer-events: none;
 }
 .home .art { flex: 1 1 0; min-height: 7rem; max-height: 60dvh; }
-.tidbits .art { height: clamp(8rem, 27dvh, 16rem); flex: none; }
+.tidbits .art { height: clamp(7rem, 24dvh, 15rem); flex: none; }
 
 header { display: flex; align-items: baseline; justify-content: space-between; padding-block: 1.4rem 0.6rem; }
 .home header { padding-bottom: 1.1rem; }
@@ -132,11 +132,10 @@ footer {
   justify-content: space-between;
   gap: 1rem;
   margin-top: auto;
-  padding-block: 0.8rem 1rem;
+  padding-block: 0.8rem 1.75rem;
   color: var(--soft);
 }
 .home main { padding-bottom: 2rem; }
-.home footer { padding-bottom: 1.75rem; }
 .socials, .ring { display: flex; align-items: center; gap: 0.35rem; margin-inline: -0.35rem; }
 footer a { display: grid; place-items: center; min-width: 1.9rem; height: 1.9rem; color: var(--soft); text-decoration: none; }
 footer a:hover { color: var(--ink); }
@@ -184,7 +183,7 @@ ol.tidbits :not(pre) > code { font-size: 0.86em; background: var(--page); paddin
   .home header { padding-bottom: 0.8rem; }
   .work { --row: 2.7rem; --more: 2.8rem; }
   .home main { padding-bottom: 0; }
-  footer, .home footer { padding-block: 0.3rem 0.9rem; }
+  footer { padding-block: 0.3rem 0.9rem; }
   .row { display: grid; grid-template-columns: auto 1fr auto; gap: 0 0.6rem; align-content: center; line-height: 1.3; }
   .row img { grid-row: span 2; }
   .row .company { grid-area: 2 / 2; justify-self: start; }
@@ -195,7 +194,7 @@ ol.tidbits :not(pre) > code { font-size: 0.86em; background: var(--page); paddin
 @media (max-height: 42rem) {
   body { line-height: 1.4; }
   h2 { margin-top: 0.7rem; }
-  footer, .home footer { padding-block: 0.3rem 0.5rem; }
+  footer { padding-block: 0.3rem 0.5rem; }
   .home main { padding-bottom: 0.3rem; }
 }
 @media (max-height: 42rem) and (min-width: 40.01rem) {
