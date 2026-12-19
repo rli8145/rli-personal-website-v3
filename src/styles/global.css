@@ -17,7 +17,7 @@ body {
   flex-direction: column;
   min-height: 100dvh;
   color: var(--ink);
-  font: 380 1rem/1.55 'Geist Variable', system-ui, sans-serif;
+  font: 380 0.875rem/1.55 'Geist Variable', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -78,7 +78,7 @@ main > p a[href='https://uwaterloo.ca/']::before {
   background: url('/logos/uwaterloo.svg') center / contain no-repeat;
 }
 
-h2 { font-size: 1.0625rem; font-weight: 700; margin: 1.1rem 0 0.25rem; }
+h2 { font-size: 1rem; font-weight: 700; margin: 1.1rem 0 0.25rem; }
 
 /*
  * Rows open on hover. The list's height is fixed at "all rows plus one open panel",
@@ -110,9 +110,9 @@ h2 { font-size: 1.0625rem; font-weight: 700; margin: 1.1rem 0 0.25rem; }
 .row .company svg { margin-left: 0.25em; vertical-align: 0.05em; }
 .row .company, .row .year, .more { color: var(--soft); }
 .row .company:hover { color: var(--link); }
-.row .year, .more { font-size: 0.9rem; }
+.row .year, .more { font-size: 0.8125rem; }
 .row .year { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.more { color: var(--soft); font-size: 0.9rem; }
+.more { color: var(--soft); font-size: 0.8125rem; }
 .work .year { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .more {
   height: 0;
@@ -135,7 +135,8 @@ footer {
   padding-block: 0.8rem 1rem;
   color: var(--soft);
 }
-.home main { padding-bottom: 0.9rem; }
+.home main { padding-bottom: 2rem; }
+.home footer { padding-bottom: 1.75rem; }
 .socials, .ring { display: flex; align-items: center; gap: 0.35rem; margin-inline: -0.35rem; }
 footer a { display: grid; place-items: center; min-width: 1.9rem; height: 1.9rem; color: var(--soft); text-decoration: none; }
 footer a:hover { color: var(--ink); }
@@ -166,10 +167,10 @@ ol.tidbits { list-style: none; padding: 0 0 2rem; display: grid; gap: 0.9rem; }
 ol.tidbits > li { min-width: 0; padding: 0.9rem 1.1rem 1.1rem; background: var(--tint); border-radius: 6px; scroll-margin-top: 1rem; }
 ol.tidbits > li[hidden] { display: none; }
 ol.tidbits > li:target { box-shadow: inset 3px 0 0 #f3ad80; }
-.meta { display: flex; gap: 0.9rem; font-size: 0.875rem; color: var(--soft); margin-bottom: 0.3rem; }
+.meta { display: flex; gap: 0.9rem; font-size: 0.8125rem; color: var(--soft); margin-bottom: 0.3rem; }
 .meta a { margin-left: auto; text-decoration: none; color: inherit; padding-inline: 0.3rem; }
 ol.tidbits p + p, ol.tidbits pre, ol.tidbits p:has(+ pre), ol.tidbits pre + p { margin-top: 0.7rem; }
-ol.tidbits pre { padding: 0.8rem 1rem; overflow-x: auto; border-radius: 4px; background: var(--page) !important; line-height: 1.25; font-size: 0.875rem; }
+ol.tidbits pre { padding: 0.8rem 1rem; overflow-x: auto; border-radius: 4px; background: var(--page) !important; line-height: 1.25; font-size: 0.8125rem; }
 ol.tidbits code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
 ol.tidbits :not(pre) > code { font-size: 0.86em; background: var(--page); padding: 0.1em 0.35em; border-radius: 3px; }
 .katex { font-size: 1.08em; }
@@ -183,7 +184,7 @@ ol.tidbits :not(pre) > code { font-size: 0.86em; background: var(--page); paddin
   .home header { padding-bottom: 0.8rem; }
   .work { --row: 2.7rem; --more: 2.8rem; }
   .home main { padding-bottom: 0; }
-  footer { padding-block: 0.3rem 0.6rem; }
+  footer, .home footer { padding-block: 0.3rem 0.9rem; }
   .row { display: grid; grid-template-columns: auto 1fr auto; gap: 0 0.6rem; align-content: center; line-height: 1.3; }
   .row img { grid-row: span 2; }
   .row .company { grid-area: 2 / 2; justify-self: start; }
@@ -192,9 +193,9 @@ ol.tidbits :not(pre) > code { font-size: 0.86em; background: var(--page); paddin
 }
 /* Short laptop windows: tighten before giving up any art. */
 @media (max-height: 42rem) {
-  body { font-size: 0.9375rem; line-height: 1.4; }
+  body { line-height: 1.4; }
   h2 { margin-top: 0.7rem; }
-  footer { padding-block: 0.3rem 0.5rem; }
+  footer, .home footer { padding-block: 0.3rem 0.5rem; }
   .home main { padding-bottom: 0.3rem; }
 }
 @media (max-height: 42rem) and (min-width: 40.01rem) {
