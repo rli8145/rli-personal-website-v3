@@ -25,7 +25,7 @@ export const experience: Job[] = [
     url: 'https://cs.uwaterloo.ca/',
     logo: '/logos/cheriton.svg',
     years: '2026 – 2027',
-    blurb: 'Formal methods, supervised by Prof. Nancy Day',
+    blurb: 'Formal modelling, supervised by Prof. Nancy Day',
   },
   {
     role: 'Researcher',
@@ -42,6 +42,6 @@ export const experience: Job[] = [
     url: 'https://www.canada.ca/en/environment-climate-change/services/water-overview/quantity/national-hydrological-service.html',
     logo: '/logos/canada.svg',
     years: '2026 – 2026',
-    blurb: 'Built tooling for 1K+ field technicians in the National Hydrological Service',
+    blurb: 'Built tooling for 7k+ water stations and 1k+ technicians in the National Hydrological Service',
   },
 ];
