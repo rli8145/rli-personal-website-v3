@@ -1,4 +1,4 @@
-CS + CO at the [University of Waterloo](https://uwaterloo.ca/)
+CS + CO at the [University of Waterloo](https://cs.uwaterloo.ca/)
 
 - René Descartes National Scholar ($15k), President's Scholarship of Distinction ($2k)
 
