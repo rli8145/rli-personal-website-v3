@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { experience } from '../data/site';
+import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import aboutText from '../about.md?raw';
+
+// Rendered without the math plugin tidbits use, so dollar amounts stay plain text.
+const about = (await (await createMarkdownProcessor()).render(aboutText)).code;
+---
+<Base
+  title="Ryan Li"
+  description="Ryan Li studies CS + CO at the University of Waterloo."
+  view="lions-south"
+  artLabel="Dithered view of the Lions, twin peaks north of Vancouver, rising out of low cloud"
+  page="home"
+>
+  <Fragment set:html={about} />
+
+  <h2>Experience</h2>
+  <ul class="work" style={`--rows: ${experience.length}`}>
+    {experience.map((job, i) => (
+      <li>
+        <div class="row">
+          <img src={job.logo} alt="" width="20" height="20" />
+          <button type="button" aria-expanded="false" aria-controls={`job-${i}`}>{job.role}</button>
+          <a class="company" href={job.url}>{job.company}<svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1.2" /></svg></a>
+          <span class="year">{job.years}</span>
+        </div>
+        <div class="more" id={`job-${i}`}>
+          <p>{job.blurb}{job.link && <> <a href={job.link.url}>{job.link.text}</a></>}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Base>
+<script>
+  const list = document.querySelector<HTMLElement>('.work')!;
+  const rows = [...list.children] as HTMLElement[];
+  const open = (row: Element | null) => {
+    for (const r of rows) {
+      r.classList.toggle('open', r === row);
+      r.querySelector('button')!.setAttribute('aria-expanded', String(r === row));
+    }
+    list.classList.toggle('active', row !== null);
+  };
+
+  for (const row of rows) {
+    const button = row.querySelector('button')!;
+    let touch = false;
+    row.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && open(row));
+    button.addEventListener('pointerdown', (e) => (touch = e.pointerType !== 'mouse'));
+    row.addEventListener('focusin', (e) => (e.target as Element).matches(':focus-visible') && open(row));
+    button.addEventListener('click', () => {
+      open(touch && row.classList.contains('open') ? null : row);
+      touch = false;
+    });
+  }
+  list.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && open(null));
+  list.addEventListener('focusout', (e) => !list.contains(e.relatedTarget as Node) && !list.matches(':hover') && open(null));
+</script>
