@@ -1,0 +1,41 @@
+---
+import 'katex/dist/katex.min.css';
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const entries = (await getCollection('tidbits')).sort((a, b) => +b.data.date - +a.data.date);
+const tidbits = await Promise.all(entries.map(async (e) => ({ ...e, Content: (await render(e)).Content })));
+const day = new Intl.DateTimeFormat('en-CA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base
+  title="Tidbits | Ryan Li"
+  description="Small notes Ryan Li finds interesting."
+  view="lions-north"
+  artLabel="Dithered view of the Lions seen from the north, rising out of low cloud"
+  page="tidbits"
+>
+  <h1 class="sr">Tidbits</h1>
+  <p class="intro">Stuff I found interesting - format inspired by <a href="https://jo3-l.dev/tidbits/">Joe's Blog</a>.</p>
+
+  <ol class="tidbits">
+    {tidbits.map(({ id, data, Content }) => (
+      <li id={id}>
+        <div class="meta">
+          <time datetime={data.date.toISOString().slice(0, 10)}>{day.format(data.date)}</time>
+          <a href={`#${id}`} aria-label="Link to this tidbit">#</a>
+        </div>
+        <Content />
+      </li>
+    ))}
+  </ol>
+</Base>
+<script>
+  // Only <main> scrolls here, so pass along wheel and keyboard scrolling from the rest of the page.
+  const main = document.querySelector('main')!;
+  main.tabIndex = -1;
+  if (!location.hash) main.focus({ preventScroll: true });
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey || main.contains(e.target as Node)) return;
+    main.scrollBy(0, e.deltaMode === 1 ? e.deltaY * 20 : e.deltaY);
+  }, { passive: true });
+</script>
