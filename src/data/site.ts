@@ -16,15 +16,15 @@ export const experience: Job[] = [
     company: 'Revvity, Inc.',
     url: 'https://www.revvity.com/',
     logo: '/logos/revvity.png',
-    years: '2027 – 2027',
-    blurb: 'Incoming W27',
+    years: '2027 – Present',
+    blurb: 'AI for biotech',
   },
   {
     role: 'Researcher',
     company: 'University of Waterloo',
     url: 'https://cs.uwaterloo.ca/',
     logo: '/logos/cheriton.svg',
-    years: '2026 – 2027',
+    years: '2026 – Present',
     blurb: 'Formal modelling, supervised by Prof. Nancy Day',
   },
   {
