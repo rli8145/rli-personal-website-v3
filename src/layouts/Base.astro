@@ -1,0 +1,61 @@
+---
+import '@fontsource-variable/geist/index.css';
+import '../styles/global.css';
+import Art from '../components/Art.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  view: 'lions-south' | 'lions-north';
+  artLabel: string;
+  page: 'home' | 'tidbits';
+}
+const { title, description, view, artLabel, page } = Astro.props;
+const ring = 'https://cs.uwatering.com/#https://www.ryan-li.ca/';
+const socials = [
+  ['GitHub', 'https://github.com/rli8145', 'M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.2c0 .3.1.7.8.6A12 12 0 0 0 12 .5Z'],
+  ['LinkedIn', 'https://www.linkedin.com/in/ryan-li-0bab58363/', 'M20.4 20.5h-3.5v-5.6c0-1.3 0-3-1.9-3-1.8 0-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.5v6.3ZM5.3 7.4a2 2 0 1 1 0-4.1 2 2 0 0 1 0 4.1Zm1.8 13.1H3.6V9h3.5v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-.9-.8-1.7-1.8-1.7Z'],
+  ['X', 'https://x.com/rli8145', 'M18.2 1.2h3.7l-8 9.2 9.5 12.4H16l-5.800-7.500-6.600 7.500H-.1l8.600-9.900L-.6 1.200h7.600l5.200 6.900 6-6.900Zm-1.300 19.500h2L5.700 3.300H3.500l13.400 17.400Z'],
+  ['Email', 'mailto:rr2li@uwaterloo.ca', 'M2 3.500h20a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Zm.2 2.200v.600L12 13.200l9.800-6.900v-.600H2.200Zm0 3.200v9.400h19.600V8.900L12 15.800 2.200 8.900Z'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="fetch" href={`/art/${view}.webp`} crossorigin />
+    <slot name="head" />
+  </head>
+  <body class={page}>
+    <Art view={view} label={artLabel} />
+    <header class="col">
+      {page === 'home' ? <h1 class="name">Ryan Li</h1> : <a class="name" href="/">Ryan Li</a>}
+      <nav aria-label="Pages">
+        <a href="/" aria-current={page === 'home' ? 'page' : undefined}>home</a>
+        <a href="/tidbits/" aria-current={page === 'tidbits' ? 'page' : undefined}>tidbits</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener">resume</a>
+      </nav>
+    </header>
+    <main class="col"><slot /></main>
+    <footer class="col">
+      <nav class="socials" aria-label="Social links">
+        {socials.map(([name, href, d]) => (
+          <a href={href} aria-label={name} title={name}>
+            <svg viewBox="-1 0 26 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d={d} /></svg>
+          </a>
+        ))}
+      </nav>
+      <nav class="ring" aria-label="CS Webring">
+        <a href={`${ring}?nav=prev`} aria-label="Previous site in the CS Webring">←</a>
+        <a href={ring} target="_blank" rel="noopener" title="CS Webring"><img src="/logos/webring.svg" alt="CS Webring" height="20" width="20" /></a>
+        <a href={`${ring}?nav=next`} aria-label="Next site in the CS Webring">→</a>
+      </nav>
+    </footer>
+    {import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js"></script>}
+  </body>
+</html>
