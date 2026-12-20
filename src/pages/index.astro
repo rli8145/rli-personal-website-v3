@@ -23,7 +23,7 @@ const about = (await (await createMarkdownProcessor()).render(aboutText)).code;
         <div class="row">
           <img src={job.logo} alt="" width="20" height="20" />
           <button type="button" aria-expanded="false" aria-controls={`job-${i}`}>{job.role}</button>
-          <a class="company" href={job.url}>{job.company}<svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1.2" /></svg></a>
+          <a class="company" href={job.url}>{job.company}</a>
           <span class="year">{job.years}</span>
         </div>
         <div class="more" id={`job-${i}`}>
