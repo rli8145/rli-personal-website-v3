@@ -46,10 +46,13 @@ a:hover { color: var(--link); text-decoration-color: currentColor; }
 .home .art { flex: 1 1 0; min-height: 7rem; max-height: 60dvh; }
 .tidbits .art { height: clamp(7rem, 24dvh, 15rem); flex: none; }
 
-/* Photo page: just a back arrow, the photo and its caption, centred together. The width also keeps the photo within the window's height. */
+/* Photo page: the photo and its caption centred, with a back arrow just off the photo's top-left corner. The width also keeps the photo within the window's height. */
 .lions { --col: max(15rem, min(41rem, (100dvh - 10rem) * 4 / 3)); justify-content: center; }
-.back { display: inline-block; margin-left: -0.5rem; padding: 0.35rem 0.5rem; color: var(--soft); font-size: 1.25rem; line-height: 1; text-decoration: none; }
+.lions main { position: relative; }
+.back { position: absolute; right: 100%; bottom: 100%; margin: 0 2.4rem min(1.1rem, 2dvh) 0; padding: 0.5rem; color: var(--soft); font-size: 1.5rem; line-height: 1; text-decoration: none; }
 .back:hover { color: var(--ink); }
+/* No room beside the photo on phones, so the arrow sits above its left edge. */
+@media (max-width: 52rem) { .back { right: auto; left: -0.5rem; margin-bottom: 0.4rem; } }
 .photo { display: block; cursor: zoom-in; }
 .photo img { display: block; width: 100%; height: auto; border-radius: 4px; }
 .lions .taken { margin-top: 0.7rem; color: var(--soft); text-align: center; text-wrap: balance; }
