@@ -39,10 +39,18 @@ a:hover { color: var(--link); text-decoration-color: currentColor; }
   font-size: 0.875rem;
   font-weight: 450;
   text-shadow: 0 0 6px rgb(20 38 58 / 0.55);
-  pointer-events: none;
+  text-decoration-color: rgb(255 255 255 / 0.6);
 }
+.caption:hover { color: #fff; text-decoration-color: currentColor; }
+.caption:focus-visible { outline-color: #fff; }
 .home .art { flex: 1 1 0; min-height: 7rem; max-height: 60dvh; }
 .tidbits .art { height: clamp(7rem, 24dvh, 15rem); flex: none; }
+
+/* Photo page: just the name, photo and caption, centred together. The width also keeps the photo within the window's height. */
+.lions { --col: max(15rem, min(41rem, (100dvh - 10rem) * 4 / 3)); justify-content: center; }
+.photo { display: block; cursor: zoom-in; }
+.photo img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.lions .taken { margin-top: 0.7rem; color: var(--soft); text-align: center; text-wrap: balance; }
 
 header { display: flex; align-items: baseline; justify-content: space-between; padding-block: 1.4rem 0.6rem; }
 .home header { padding-bottom: 1.1rem; }

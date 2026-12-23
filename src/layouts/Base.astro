@@ -6,11 +6,12 @@ import Art from '../components/Art.astro';
 interface Props {
   title: string;
   description: string;
-  view: 'lions-south' | 'lions-north';
-  artLabel: string;
-  page: 'home' | 'tidbits';
+  /** Dithered art for the top of the page. Leave out for none. */
+  view?: 'lions-south' | 'lions-north';
+  artLabel?: string;
+  page: 'home' | 'tidbits' | 'lions';
 }
-const { title, description, view, artLabel, page } = Astro.props;
+const { title, description, view, artLabel = '', page } = Astro.props;
 const ring = 'https://cs.uwatering.com/#https://www.ryan-li.ca/';
 const socials = [
   ['GitHub', 'https://github.com/rli8145', 'M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.2c0 .3.1.7.8.6A12 12 0 0 0 12 .5Z'],
@@ -28,21 +29,23 @@ const socials = [
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" as="fetch" href={`/art/${view}.webp`} crossorigin />
+    {view && <link rel="preload" as="fetch" href={`/art/${view}.webp`} crossorigin />}
     <slot name="head" />
   </head>
   <body class={page}>
-    <Art view={view} label={artLabel} />
+    {view && <Art view={view} label={artLabel} />}
     <header class="col">
       {page === 'home' ? <h1 class="name">Ryan Li <span lang="zh-Hans">李睿恩</span></h1> : <a class="name" href="/">Ryan Li <span lang="zh-Hans">李睿恩</span></a>}
       <nav aria-label="Pages">
         <a href="/" aria-current={page === 'home' ? 'page' : undefined}>Home</a>
-        <a href="/tidbits/" aria-current={page === 'tidbits' ? 'page' : undefined}>Tidbits</a>
-        <a href="/Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        {page !== 'lions' && <>
+          <a href="/tidbits/" aria-current={page === 'tidbits' ? 'page' : undefined}>Tidbits</a>
+          <a href="/Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        </>}
       </nav>
     </header>
     <main class="col"><slot /></main>
-    <footer class="col">
+    {page !== 'lions' && <footer class="col">
       <nav class="socials" aria-label="Social links">
         {socials.map(([name, href, d]) => (
           <a href={href} aria-label={name} title={name}>
@@ -55,7 +58,7 @@ const socials = [
         <a href={ring} target="_blank" rel="noopener" title="CS Webring"><img src="/logos/webring.svg" alt="CS Webring" height="20" width="20" /></a>
         <a href={`${ring}?nav=next`} aria-label="Next site in the CS Webring">→</a>
       </nav>
-    </footer>
+    </footer>}
     {import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js"></script>}
   </body>
 </html>

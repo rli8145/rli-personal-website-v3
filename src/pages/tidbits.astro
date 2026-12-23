@@ -3,7 +3,7 @@ import 'katex/dist/katex.min.css';
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-const entries = (await getCollection('tidbits')).sort((a, b) => +b.data.date - +a.data.date);
+const entries = (await getCollection('tidbits', (e) => !e.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 const tidbits = await Promise.all(entries.map(async (e) => ({ ...e, Content: (await render(e)).Content })));
 const day = new Intl.DateTimeFormat('en-CA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
@@ -17,6 +17,7 @@ const day = new Intl.DateTimeFormat('en-CA', { day: 'numeric', month: 'long', ye
   <h1 class="sr">Tidbits</h1>
   <p class="intro">Some technical and math-y marginalia - format inspired by <a href="https://jo3-l.dev/tidbits/">Joe's Blog</a>.</p>
 
+  {tidbits.length === 0 && <p><em>Coming soon</em></p>}
   <ol class="tidbits">
     {tidbits.map(({ id, data, Content }) => (
       <li id={id}>

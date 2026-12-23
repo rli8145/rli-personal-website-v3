@@ -1,0 +1,26 @@
+---
+import { getImage, Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import photo from '../assets/lions.jpg';
+
+const full = await getImage({ src: photo, format: 'jpg', quality: 90 });
+---
+<Base
+  title="The Lions | Ryan Li"
+  description="The Lions, North Shore, Vancouver. Photographed by Ryan Li on August 22, 2025."
+  page="lions"
+>
+  <h1 class="sr">The Lions, North Shore, Vancouver</h1>
+  <a class="photo" href={full.src} aria-label="Open the full photo">
+    <Image
+      src={photo}
+      alt="The Lions, two dark rock peaks above forested slopes and scree, with islands in the blue water beyond"
+      widths={[700, 1312, 2000]}
+      sizes="(max-width: 43.5rem) calc(100vw - 2.5rem), 41rem"
+      quality={82}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </a>
+  <p class="taken">The Lions, taken on a hike up neighbouring Brunswick Mountain. <time datetime="2025-08-22">August 22, 2025</time></p>
+</Base>

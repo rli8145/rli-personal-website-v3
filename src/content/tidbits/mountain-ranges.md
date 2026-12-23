@@ -1,5 +1,6 @@
 ---
 date: 2026-11-17
+draft: true
 ---
 
 How many mountain ranges can you draw with $n$ upstrokes and $n$ downstrokes, never dipping below sea level? For $n = 3$ there are five:

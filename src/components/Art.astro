@@ -4,7 +4,7 @@ const { view, label } = Astro.props;
 ---
 <div class="art">
   <canvas data-view={view} role="img" aria-label={label}></canvas>
-  <p class="caption">The Lions, North Shore, Vancouver</p>
+  <a class="caption" href="/lions/">The Lions, North Shore, Vancouver</a>
 </div>
 <script>
   import { mountArt } from '../scripts/art';
