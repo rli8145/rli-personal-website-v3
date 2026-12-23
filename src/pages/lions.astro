@@ -10,6 +10,7 @@ const full = await getImage({ src: photo, format: 'jpg', quality: 90 });
   description="The Lions, North Shore, Vancouver. Photographed by Ryan Li on August 22, 2025."
   page="lions"
 >
+  <a class="back" href="/" aria-label="Back">←</a>
   <h1 class="sr">The Lions, North Shore, Vancouver</h1>
   <a class="photo" href={full.src} aria-label="Open the full photo">
     <Image
@@ -24,3 +25,12 @@ const full = await getImage({ src: photo, format: 'jpg', quality: 90 });
   </a>
   <p class="taken">The Lions, taken on a hike up neighbouring Brunswick Mountain. <time datetime="2025-08-22">August 22, 2025</time></p>
 </Base>
+<script>
+  // Return to whichever page the visitor came from. Direct visits go home.
+  document.querySelector('.back')!.addEventListener('click', (e) => {
+    const { ctrlKey, metaKey, shiftKey } = e as MouseEvent;
+    if (ctrlKey || metaKey || shiftKey || !document.referrer.startsWith(location.origin + '/')) return;
+    e.preventDefault();
+    history.back();
+  });
+</script>
